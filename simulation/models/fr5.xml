@@ -1,0 +1,106 @@
+<mujoco model="fairino5_v6_robot">
+  <compiler angle="radian" boundmass="0.001" boundinertia="1e-08"/>
+
+  <asset>
+    <mesh name="base_link" content_type="model/stl" file="../../../frcobot_ros2/fairino_description/meshes/fairino5_v6/base_link.STL"/>
+    <mesh name="shoulder_link" content_type="model/stl" file="../../../frcobot_ros2/fairino_description/meshes/fairino5_v6/shoulder_link.STL"/>
+    <mesh name="upperarm_link" content_type="model/stl" file="../../../frcobot_ros2/fairino_description/meshes/fairino5_v6/upperarm_link.STL"/>
+    <mesh name="forearm_link" content_type="model/stl" file="../../../frcobot_ros2/fairino_description/meshes/fairino5_v6/forearm_link.STL"/>
+    <mesh name="wrist1_link" content_type="model/stl" file="../../../frcobot_ros2/fairino_description/meshes/fairino5_v6/wrist1_link.STL"/>
+    <mesh name="wrist2_link" content_type="model/stl" file="../../../frcobot_ros2/fairino_description/meshes/fairino5_v6/wrist2_link.STL"/>
+    <mesh name="wrist3_link" content_type="model/stl" file="../../../frcobot_ros2/fairino_description/meshes/fairino5_v6/wrist3_link.STL"/>
+    <mesh
+        name="endoscope_fixture"
+        content_type="model/stl"
+        file="meshes/内窥镜夹具模型.STL"
+        scale="0.001 0.001 0.001"/>
+  </asset>
+
+  <worldbody>
+    <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.89804 0.91765 0.92941 1" mesh="base_link"/>
+    <geom type="mesh" rgba="0.89804 0.91765 0.92941 1" mesh="base_link"/>
+    <body name="shoulder_link">
+      <joint name="j1" pos="0 0 0" axis="0 0 1" range="-3.0543 3.0543" actuatorfrcrange="-150 150" damping="8"/>
+      <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.89804 0.91765 0.92941 1" mesh="shoulder_link"/>
+      <geom type="mesh" rgba="0.89804 0.91765 0.92941 1" mesh="shoulder_link"/>
+      <body name="upperarm_link" pos="0 0 0.152" quat="0.707105 0.707108 0 0">
+        <joint name="j2" pos="0 0 0" axis="0 0 1" range="-4.6251 1.4835" actuatorfrcrange="-150 150" damping="8"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.89804 0.91765 0.92941 1" mesh="upperarm_link"/>
+        <geom type="mesh" rgba="0.89804 0.91765 0.92941 1" mesh="upperarm_link"/>
+        <body name="forearm_link" pos="-0.425 0 0">
+          <joint name="j3" pos="0 0 0" axis="0 0 1" range="-2.8274 2.8274" actuatorfrcrange="-150 150" damping="6"/>
+          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.89804 0.91765 0.92941 1" mesh="forearm_link"/>
+          <geom type="mesh" rgba="0.89804 0.91765 0.92941 1" mesh="forearm_link"/>
+          <body name="wrist1_link" pos="-0.39501 0 0">
+            <joint name="j4" pos="0 0 0" axis="0 0 1" range="-4.6251 1.4835" actuatorfrcrange="-28 28" damping="3"/>
+            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.89804 0.91765 0.92941 1" mesh="wrist1_link"/>
+            <geom type="mesh" rgba="0.89804 0.91765 0.92941 1" mesh="wrist1_link"/>
+            <body name="wrist2_link" pos="0 0 0.1021" quat="0.707105 0.707108 0 0">
+              <joint name="j5" pos="0 0 0" axis="0 0 1" range="-3.0543 3.0543" actuatorfrcrange="-28 28" damping="2"/>
+              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.89804 0.91765 0.92941 1" mesh="wrist2_link"/>
+              <geom type="mesh" rgba="0.89804 0.91765 0.92941 1" mesh="wrist2_link"/>
+              <body name="wrist3_link" pos="0 0 0.102" quat="0.707105 -0.707108 0 0">
+                <joint name="j6" pos="0 0 0" axis="0 0 1" range="-3.0543 3.0543" actuatorfrcrange="-28 28" damping="2"/>
+                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.89804 0.91765 0.92941 1" mesh="wrist3_link"/>
+                <geom type="mesh" rgba="0.89804 0.91765 0.92941 1" mesh="wrist3_link"/>
+                <body name="endoscope_fixture_link" pos="0 0 0.092" quat="0.707107 0.707107 0 0">
+                  <body name="endoscope_clamp_reference_link" pos="0 0.116 0"/>
+                  <geom
+                      type="mesh"
+                      contype="0"
+                      conaffinity="0"
+                      group="1"
+                      density="0"
+                      rgba="0.75 0.75 0.75 1"
+                      mesh="endoscope_fixture"/>
+                  <geom
+                      type="mesh"
+                      rgba="0.75 0.75 0.75 1"
+                      mesh="endoscope_fixture"/>
+                  <!-- Simplified endoscope model:
+                       total length ~= 0.41 m
+                       tip distance from fixture end ~= 0.266 m
+                       shaft diameter is a placeholder and should be updated
+                       once the fixture hole diameter is known precisely. -->
+                  <geom
+                      name="endoscope_rear_section"
+                      type="capsule"
+                      contype="0"
+                      conaffinity="0"
+                      group="1"
+                      density="0"
+                      rgba="1 1 1 1"
+                      fromto="0 0.116 -0.144 0 0.116 0"
+                      size="0.005"/>
+                  <geom
+                      name="endoscope_shaft"
+                      type="capsule"
+                      contype="0"
+                      conaffinity="0"
+                      group="1"
+                      density="0"
+                      rgba="1 1 1 1"
+                      fromto="0 0.116 0 0 0.116 0.266"
+                      size="0.005"/>
+                  <geom
+                      name="endoscope_tip"
+                      type="sphere"
+                      contype="0"
+                      conaffinity="0"
+                      group="1"
+                      density="0"
+                      rgba="1 1 1 1"
+                      pos="0 0.116 0.266"
+                      size="0.006"/>
+                  <body name="pi0_tip_camera_frame" pos="0 0.116 0.266" quat="0 1 0 0">
+                    <camera name="pi0_tip_camera" fovy="90"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>
